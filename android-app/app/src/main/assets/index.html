@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071425"><title>VarshaGuard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <div class="app">
+    <header class="top"><div class="mark">V<span>✦</span></div><div class="brand"><strong>VARSHA<span>GUARD</span></strong><small>BIHAR RIVER WATCH</small></div><button id="refresh" class="icon-button" aria-label="Refresh live data">↻</button></header>
+    <main>
+      <div class="eyebrow"><span class="live-dot"></span> LIVE RESEARCH DASHBOARD <span id="sync">CONNECTING</span></div>
+      <section class="intro"><p>River intelligence,</p><h1>at a glance<span>.</span></h1><p class="sub">CWC gauge observations and the next 24 hours, made easy to read.</p></section>
+      <div class="districts" role="group" aria-label="Choose district"><button class="district active" data-district="patna">Patna <small>Gandhighat</small></button><button class="district" data-district="muzaffarpur">Muzaffarpur <small>Sikandarpur</small></button></div>
+      <section class="hero card"><div class="card-head"><span>GAUGE WARNING-LEVEL ESTIMATE</span><span class="pill">NEXT 24H</span></div><div class="hero-center"><div class="ring" id="ring"><div><strong id="probability">—</strong><small id="probabilityUnit">%</small></div></div><div class="hero-copy"><span id="riskLabel">Loading estimate</span><p id="riskMessage">Checking current CWC data…</p></div></div><div class="hero-foot"><span id="observedAt">Latest observation · —</span><span id="forecastEnd">Until · —</span></div></section>
+      <div class="notice"><span>ⓘ</span><p>Research prototype. The percentage is for a selected river gauge reaching its published warning level. It is not a neighborhood flood probability or an official alert.</p></div>
+      <div class="section-title"><div><small>THE CURRENT PICTURE</small><h2>Conditions & outlook</h2></div><span>01 / 03</span></div>
+      <section class="metric-grid"><article class="card metric"><div class="metric-icon water">≈</div><small>RIVER STAGE</small><strong id="stage">—</strong><span id="stageDetail">CWC observed reading</span></article><article class="card metric"><div class="metric-icon rain">☔</div><small>RAIN NEXT 24H</small><strong id="rain">—</strong><span>Open-Meteo forecast</span></article></section>
+      <section class="card detail"><div class="detail-top"><div><small>RAINFALL OUTLOOK</small><h3>Hourly accumulation</h3></div><span class="source">OPEN-METEO</span></div><div class="rain-bars"><div><span>1H</span><i id="bar1"></i><b id="rain1">—</b></div><div><span>3H</span><i id="bar3"></i><b id="rain3">—</b></div><div><span>6H</span><i id="bar6"></i><b id="rain6">—</b></div><div><span>24H</span><i id="bar24"></i><b id="rain24">—</b></div></div><p class="muted">Provider forecast, shown separately from the CWC model estimate.</p></section>
+      <section class="card detail stage-card"><div class="detail-top"><div><small>RIVER TREND</small><h3>What recent readings suggest</h3></div><span class="source">CWC</span></div><div class="trend-row"><strong id="trend">—</strong><span id="trendValue">—</span></div><p id="trendNote" class="muted">A simple stage trend baseline. It is not a validated forecast.</p></section>
+      <section class="explore"><div><small>MORE FROM VARSHAGUARD</small><h2>Explore the full system</h2><p>Open maps, detailed gauge data, discharge context and the assistant on the existing dashboard.</p></div><a href="https://varshaguard-theta.vercel.app/bihar-live.html">OPEN DASHBOARD ↗</a></section>
+      <p class="footer">VARSHAGUARD · SIH26071<br>Follow official CWC, IMD and local authority guidance for safety decisions.</p>
+    </main>
+    <nav class="bottom"><a class="selected" href="index.html"><span>◉</span>Overview</a><a href="https://varshaguard-theta.vercel.app/bihar-live.html"><span>⌁</span>Bihar Live</a><a href="https://varshaguard-theta.vercel.app/"><span>▦</span>Explore</a></nav>
+  </div><script src="app.js"></script>
+</body></html>
