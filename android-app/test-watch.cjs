@@ -21,6 +21,14 @@ const assert=require('node:assert/strict');
     assert.equal((await page.title()).split('|')[2],level);
   }
   await check('elevated','20',null);
+  await page.click('summary');
+  const artifact=require('../models/research/stage-logit-1.json');
+  assert.equal(artifact.live_score_enabled,false);
+  for(const [code,{logistic:m,linear:l}] of Object.entries(artifact.results.pooled.evaluation)){
+    if(code==='both')continue;
+    assert.deepEqual(await page.evaluate(c=>study[c],code),[m.detected_clusters,m.onset_clusters,m.tp,m.fp,m.fn,l.detected_clusters,l.fp,m.n]);
+  }
+  assert.equal(await page.innerText('#caught'),'8 / 9');
   row.model_probability=.19999;row.risk_level='low';
   await check('below','20');
   row.risk_level='medium';await check('unknown','—');
@@ -29,6 +37,7 @@ const assert=require('node:assert/strict');
   row.observed_at_ist=stamp(-25);await check('unknown','—');
   row.observed_at_ist=stamp(-1);await check('unknown','—','[data-district=muzaffarpur]');
   row.district='Muzaffarpur';row.station_code='004-MGD4PTN';await check('danger','!');
+  assert.equal(await page.innerText('#caught'),'1 / 2');
   await page.unroute('**/api/bihar-live/**');
   await page.route('**/api/bihar-live/**',r=>r.abort());
   await check('unknown','—');

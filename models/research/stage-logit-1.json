@@ -1,0 +1,1792 @@
+{
+  "id": "stage-logit-1",
+  "operational": false,
+  "live_score_enabled": false,
+  "features": [
+    "warning_minus_stage_m",
+    "6h_rate_m_day",
+    "24h_rate_m_day"
+  ],
+  "stations": [
+    [
+      "003-MGD5PTN",
+      "Gandhighat",
+      25.623333333333335,
+      85.17111111111112,
+      47.6,
+      48.6,
+      50.52
+    ],
+    [
+      "004-MGD4PTN",
+      "Sikandarpur (Muzzafarpur)",
+      26.142777777777777,
+      85.3761111111111,
+      51.53,
+      52.53,
+      54.29
+    ]
+  ],
+  "manifest": {
+    "HHS.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222026-11-27T00%3A00%3A00%2C2026-12-05T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "e86487699dd188f267fc61937cfb39af105d7067df2f47bd1b651e2fc09f2327",
+      "bytes": 6126,
+      "saved_utc": "2026-12-06T15:04:55.957011+00:00",
+      "rows": 52,
+      "source_sha256": "e333dc6858c056876589b958e74430a8ef7963a60e51c5aac68c7bdc79acf0a6"
+    },
+    "2018.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222018-06-01T00%3A00%3A00%2C2018-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "749a0840f24f5a676e66d8e40b28eb2a99c31ee1a4e44fc89e9579e4f6a797e4",
+      "bytes": 928159,
+      "saved_utc": "2026-12-06T15:04:55.981007+00:00",
+      "rows": 7876,
+      "source_sha256": "76c40ac00374540cec6ec20532829d979e92940b8e764d0f0eb8a0788cb6ebbb"
+    },
+    "2019.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222019-06-01T00%3A00%3A00%2C2019-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "3f352bd02486c004756b8f00f72c88dc61cd2b700f4544768779b7c99f93dcd2",
+      "bytes": 889213,
+      "saved_utc": "2026-12-06T15:04:56.007012+00:00",
+      "rows": 7544,
+      "source_sha256": "92724386fc81e8dffa1ca59dbba8f50ab055c8695c58ef3356388a0643b79627"
+    },
+    "2020.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222020-06-01T00%3A00%3A00%2C2020-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "59c8be55553ef408d62f781fe1cff64c280e104d838fecc0c18edfbceefac8f4",
+      "bytes": 886954,
+      "saved_utc": "2026-12-06T15:04:56.029010+00:00",
+      "rows": 7524,
+      "source_sha256": "dc5ce8126a0656858bf29bf0b3bad637f07e2f60cf68f4f2b41d27ec11e71f48"
+    },
+    "2021.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222021-06-01T00%3A00%3A00%2C2021-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "8ee8f92cefcd212426834c563e6bcf809eab803e66d956aebf03b809c92b537d",
+      "bytes": 886931,
+      "saved_utc": "2026-12-06T15:04:56.053009+00:00",
+      "rows": 7524,
+      "source_sha256": "0b601b7a98f2655f19f18f3e5f89898600baa8fe3d18a521d6ce4a08e4b78738"
+    },
+    "2022.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222022-06-01T00%3A00%3A00%2C2022-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "7cb4f629271e1a8308b81c4420498f975f84206a1961f4d66de2248707cc8f26",
+      "bytes": 886976,
+      "saved_utc": "2026-12-06T15:04:56.075006+00:00",
+      "rows": 7524,
+      "source_sha256": "ea97a5a9c1769d027bf67485e7d8f7f7dd0be99fcec3a93196cfc75fa52b5351"
+    },
+    "2023.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222023-06-01T00%3A00%3A00%2C2023-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "7705ac7202ce14002f80ae87c45332bf0cdeeb494cf9271f8164c4d23cc2a995",
+      "bytes": 887108,
+      "saved_utc": "2026-12-06T15:04:56.100016+00:00",
+      "rows": 7524,
+      "source_sha256": "495f965184df2bbf5854ba57928df27865b4e1547178649b2c70084f8ac61ded"
+    },
+    "2024.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222024-06-01T00%3A00%3A00%2C2024-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "f4a49af191e7d03ea7b0ee8a76d4a089c0d136c7d2f258315f1ab7be4f21a552",
+      "bytes": 886875,
+      "saved_utc": "2026-12-06T15:04:56.130087+00:00",
+      "rows": 7523,
+      "source_sha256": "e1332c1be92439b3d8b10bcfb1c40486c5b54e7241ea938a7ada7323bc0bbd79"
+    },
+    "2025.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222025-06-01T00%3A00%3A00%2C2025-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "fc377fce8dfc77a7d5473ff6c2fa6da7129f980d00dd4bb0f9bd1f5f08e4c60d",
+      "bytes": 886911,
+      "saved_utc": "2026-12-06T15:04:56.156086+00:00",
+      "rows": 7524,
+      "source_sha256": "348b66b265b23dd9db5db55cb1e871c8ed29fa47aa2f2944a0c23664e487a6af"
+    },
+    "2026.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22HHS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222026-06-01T00%3A00%3A00%2C2026-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "a09e1a07d55bd82cbba28b65994bb35cabc00b00b7a07980796f87d645a9e892",
+      "bytes": 886874,
+      "saved_utc": "2026-12-06T15:04:56.179092+00:00",
+      "rows": 7524,
+      "source_sha256": "4f06d204d642488419926ed54c496e44761925e7a31191fdf9330be57053e3b5"
+    },
+    "MPS.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22MPS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222026-11-27T00%3A00%3A00%2C2026-12-05T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "7256078158866be18b616481d3ab73733648d14e9607c41f6449b1166fdb6763",
+      "bytes": 2088,
+      "saved_utc": "2026-12-06T15:04:56.182104+00:00",
+      "rows": 18,
+      "source_sha256": "0cff25b2e205ded3c95b5768f74a692ebe9296dd17d685f8e95b5d1a317054cb"
+    },
+    "rain2025.json": {
+      "url": "https://ffs.india-water.gov.in/iam/api/new-entry-data/specification/sorted?specification=%7B%22where%22%3A+%7B%22where%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.stationCode%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%22003-MGD5PTN%2C004-MGD4PTN%22%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.datatypeCode%22%2C+%22operator%22%3A+%22eq%22%2C+%22value%22%3A+%22MPS%22%7D%7D%7D%2C+%22and%22%3A+%7B%22expression%22%3A+%7B%22valueIsRelationField%22%3A+false%2C+%22fieldName%22%3A+%22id.dataTime%22%2C+%22operator%22%3A+%22btn%22%2C+%22value%22%3A+%222025-06-01T00%3A00%3A00%2C2025-11-30T23%3A59%3A59%22%7D%7D%7D&sort-criteria=%7B%22sortOrderDtos%22%3A+%5B%7B%22fieldName%22%3A+%22id.dataTime%22%2C+%22sortOrder%22%3A+%22ASC%22%7D%5D%7D",
+      "sha256": "a99b2bab597029cf36082182b733dfce97532a733fa7f75fc0901b6c414bc468",
+      "bytes": 174465,
+      "saved_utc": "2026-12-06T15:04:56.187108+00:00",
+      "rows": 1503,
+      "source_sha256": "387dd3f83087625b5e3c394bb20b269f9f9489d9e489457b161d95f0ccca470a",
+      "003-MGD5PTN": {
+        "absent_hour_bins": 4207
+      },
+      "004-MGD4PTN": {
+        "absent_hour_bins": 3138
+      }
+    },
+    "stations.parquet": {
+      "url": "https://diagram-chasing.github.io/cwc-flood-forecasts/stations.parquet",
+      "sha256": "6fa5c8dee55a7c33ac1fbf5ad813b4a334e696773fc717ed11a413287c864c33",
+      "bytes": 52651,
+      "saved_utc": "2026-12-06T14:54:33.303414+00:00"
+    },
+    "patna.json": {
+      "url": "https://varshaguard-theta.vercel.app/api/bihar-live/forecast/rainfall?district=patna",
+      "sha256": "1b0216e3ec25a45c8a7eb73b28eea1c622f64b76466d7396e9fe96b89518f528",
+      "bytes": 3362,
+      "saved_utc": "2026-12-06T14:58:17.936426+00:00",
+      "start": "2026-12-06T20:00+05:30",
+      "quality": {
+        "expected_minimum_hourly_values": 18,
+        "provider_timezone": "Asia/Kolkata",
+        "status": "usable",
+        "valid_hourly_values": 24
+      }
+    },
+    "patna-previous.json": {
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=25.62333&longitude=85.17111&hourly=precipitation_previous_day1&models=gfs_seamless&start_date=2025-06-01&end_date=2025-11-30&timezone=Asia%2FKolkata",
+      "sha256": "5e870ccaced63a6d95ddd6addc42c8bb49faceadc88716510c4dc5f22354277e",
+      "bytes": 105717,
+      "saved_utc": "2026-12-06T15:01:18.632946+00:00",
+      "hours": 4392,
+      "missing_hours": 0
+    },
+    "muzaffarpur.json": {
+      "url": "https://varshaguard-theta.vercel.app/api/bihar-live/forecast/rainfall?district=muzaffarpur",
+      "sha256": "d548a25f37ecbfe96bf05c050f1203c22d4a32e83f1113361f5e1069f3034140",
+      "bytes": 3375,
+      "saved_utc": "2026-12-06T14:58:19.930575+00:00",
+      "start": "2026-12-06T20:00+05:30",
+      "quality": {
+        "expected_minimum_hourly_values": 18,
+        "provider_timezone": "Asia/Kolkata",
+        "status": "usable",
+        "valid_hourly_values": 24
+      }
+    },
+    "muzaffarpur-previous.json": {
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=26.14278&longitude=85.37611&hourly=precipitation_previous_day1&models=gfs_seamless&start_date=2025-06-01&end_date=2025-11-30&timezone=Asia%2FKolkata",
+      "sha256": "07afffa1020fc21446c341099a812c5fcf87e81d2309d8a05083c279260469c6",
+      "bytes": 105723,
+      "saved_utc": "2026-12-06T15:02:26.280884+00:00",
+      "hours": 4392,
+      "missing_hours": 0
+    },
+    "NRSC-BR-2024-09-27-MAP48.pdf": {
+      "url": "https://ndem.nrsc.gov.in/documents/Disaster_Document/2024/BR/brflood50dsc27092024_0600hrs/brflood50dsc27092024_0600hrs_map.pdf",
+      "sha256": "e50d10ec3b05761844b9cc7190de9e488c4ba036d6214d76cdeb17b555141928",
+      "bytes": 3787382,
+      "saved_utc": "2026-12-06T14:57:05.232721+00:00"
+    },
+    "BIHAR-DMD-2025-08-02-REPORT.pdf": {
+      "url": "https://betastate.bihar.gov.in/file_2/FileUpload/2025/Nov/17-Nov-2025/12/DyPage/f1509d65-d1d1-41b8-abf8-7f77dd098fdd.pdf",
+      "sha256": "2a2bc4907bc0d93fbc3e6c8f8bb591511a275dedaff4b82857fdc8a5bf603098",
+      "bytes": 451870,
+      "saved_utc": "2026-12-06T14:57:09.907128+00:00"
+    },
+    "NRSC-BR-2025-10-06-MAP67.pdf": {
+      "url": "https://ndem.nrsc.gov.in/documents/Disaster_Document/2025/BR/brflood50dsc06102025_1800hrs/brflood50dsc06102025_1800hrs_map.pdf",
+      "sha256": "28bbecef29181ba7384e500c6e6c9476206c305f06ed313d6410e3cf6cc3ee17",
+      "bytes": 11560258,
+      "saved_utc": "2026-12-06T14:59:51.581874+00:00"
+    }
+  },
+  "audit": [
+    {
+      "year": 2018,
+      "station": 0,
+      "raw": 4035,
+      "accepted": 4035,
+      "missing_hour_bins": 630,
+      "eligible": 407,
+      "positive": 4,
+      "clusters": 1
+    },
+    {
+      "year": 2018,
+      "station": 1,
+      "raw": 3841,
+      "accepted": 3841,
+      "missing_hour_bins": 629,
+      "eligible": 605,
+      "positive": 0,
+      "clusters": 0
+    },
+    {
+      "year": 2019,
+      "station": 0,
+      "raw": 3783,
+      "accepted": 3783,
+      "missing_hour_bins": 609,
+      "eligible": 423,
+      "positive": 12,
+      "clusters": 2
+    },
+    {
+      "year": 2019,
+      "station": 1,
+      "raw": 3761,
+      "accepted": 3755,
+      "missing_hour_bins": 637,
+      "eligible": 521,
+      "positive": 4,
+      "clusters": 1
+    },
+    {
+      "year": 2020,
+      "station": 0,
+      "raw": 3762,
+      "accepted": 3761,
+      "missing_hour_bins": 631,
+      "eligible": 392,
+      "positive": 12,
+      "clusters": 2
+    },
+    {
+      "year": 2020,
+      "station": 1,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 389,
+      "positive": 8,
+      "clusters": 2
+    },
+    {
+      "year": 2021,
+      "station": 0,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 327,
+      "positive": 12,
+      "clusters": 2
+    },
+    {
+      "year": 2021,
+      "station": 1,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 386,
+      "positive": 16,
+      "clusters": 3
+    },
+    {
+      "year": 2022,
+      "station": 0,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 395,
+      "positive": 16,
+      "clusters": 4
+    },
+    {
+      "year": 2022,
+      "station": 1,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 604,
+      "positive": 0,
+      "clusters": 0
+    },
+    {
+      "year": 2023,
+      "station": 0,
+      "raw": 3762,
+      "accepted": 3758,
+      "missing_hour_bins": 634,
+      "eligible": 520,
+      "positive": 11,
+      "clusters": 3
+    },
+    {
+      "year": 2023,
+      "station": 1,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 604,
+      "positive": 0,
+      "clusters": 0
+    },
+    {
+      "year": 2024,
+      "station": 0,
+      "raw": 3761,
+      "accepted": 3761,
+      "missing_hour_bins": 631,
+      "eligible": 333,
+      "positive": 8,
+      "clusters": 2
+    },
+    {
+      "year": 2024,
+      "station": 1,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 571,
+      "positive": 4,
+      "clusters": 1
+    },
+    {
+      "year": 2025,
+      "station": 0,
+      "raw": 3762,
+      "accepted": 3745,
+      "missing_hour_bins": 647,
+      "eligible": 260,
+      "positive": 9,
+      "clusters": 2
+    },
+    {
+      "year": 2025,
+      "station": 1,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 566,
+      "positive": 4,
+      "clusters": 1
+    },
+    {
+      "year": 2026,
+      "station": 0,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 365,
+      "positive": 8,
+      "clusters": 2
+    },
+    {
+      "year": 2026,
+      "station": 1,
+      "raw": 3762,
+      "accepted": 3762,
+      "missing_hour_bins": 630,
+      "eligible": 604,
+      "positive": 0,
+      "clusters": 0
+    }
+  ],
+  "results": {
+    "pooled": {
+      "train": 4449,
+      "train_positive": 84,
+      "coef": [
+        -8.957849234998145,
+        3.8152674246670726,
+        3.475063165405283
+      ],
+      "intercept": -0.31568853926338497,
+      "evaluation": {
+        "both": {
+          "logistic": {
+            "n": 3823,
+            "tp": 19,
+            "fp": 13,
+            "fn": 25,
+            "tn": 3766,
+            "precision": 0.59375,
+            "recall": 0.4318181818181818,
+            "false_positive_rate": 0.003440063508864779,
+            "brier": 0.006923970744262088,
+            "calibration_bins": [
+              [
+                0,
+                3586,
+                0.0001787235946622538,
+                0.0011154489682097045
+              ],
+              [
+                0.01,
+                145,
+                0.03737383301132578,
+                0.034482758620689655
+              ],
+              [
+                0.1,
+                60,
+                0.2638192261850566,
+                0.26666666666666666
+              ],
+              [
+                0.5,
+                32,
+                0.691575010852426,
+                0.59375
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.45714285714285713,
+                  0.75
+                ]
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.36,
+                  0.5263157894736842
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.005275702580522241,
+                  0.009104906683068681
+                ]
+              }
+            },
+            "onset_clusters": 11,
+            "covered_clusters": 11,
+            "detected_clusters": 9,
+            "lead_intervals_hours": [
+              [
+                0,
+                1691413200,
+                12,
+                13
+              ],
+              [
+                0,
+                1693069200,
+                16,
+                17
+              ],
+              [
+                0,
+                1720965600,
+                19,
+                20
+              ],
+              [
+                0,
+                1722837600,
+                17,
+                18
+              ],
+              [
+                0,
+                1752544800,
+                7,
+                8
+              ],
+              [
+                0,
+                1759590000,
+                2,
+                3
+              ],
+              [
+                1,
+                1760115600,
+                22,
+                23
+              ],
+              [
+                0,
+                1786424400,
+                22,
+                23
+              ],
+              [
+                0,
+                1786867200,
+                7,
+                8
+              ]
+            ]
+          },
+          "persistence": {
+            "n": 3823,
+            "tp": 0,
+            "fp": 0,
+            "fn": 44,
+            "tn": 3779,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.011509285901124771,
+            "calibration_bins": [
+              [
+                0,
+                3823,
+                0,
+                0.011509285901124771
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.009077878643096034,
+                  0.015079834417504436
+                ]
+              }
+            },
+            "onset_clusters": 11,
+            "covered_clusters": 11,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "prevalence": {
+            "n": 3823,
+            "tp": 0,
+            "fp": 0,
+            "fn": 44,
+            "tn": 3779,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.011431159208581584,
+            "calibration_bins": [
+              [
+                0.01,
+                3823,
+                0.0188806473364801,
+                0.011509285901124771
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.009091565036493297,
+                  0.014866879190290191
+                ]
+              }
+            },
+            "onset_clusters": 11,
+            "covered_clusters": 11,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "linear": {
+            "n": 3823,
+            "tp": 26,
+            "fp": 24,
+            "fn": 18,
+            "tn": 3755,
+            "precision": 0.52,
+            "recall": 0.5909090909090909,
+            "false_positive_rate": 0.0063508864779042076,
+            "brier": 0.010986136541982735,
+            "calibration_bins": [
+              [
+                0,
+                3773,
+                0,
+                0.004770739464617015
+              ],
+              [
+                0.5,
+                50,
+                1,
+                0.52
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.40298507462686567,
+                  0.676430842607309
+                ]
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.49019607843137253,
+                  0.6944444444444444
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.007232788641843022,
+                  0.015901981230448385
+                ]
+              }
+            },
+            "onset_clusters": 11,
+            "covered_clusters": 11,
+            "detected_clusters": 10,
+            "lead_intervals_hours": [
+              [
+                0,
+                1691413200,
+                18,
+                19
+              ],
+              [
+                0,
+                1693069200,
+                16,
+                17
+              ],
+              [
+                0,
+                1720965600,
+                19,
+                20
+              ],
+              [
+                0,
+                1722837600,
+                17,
+                18
+              ],
+              [
+                1,
+                1728039600,
+                22,
+                23
+              ],
+              [
+                0,
+                1752544800,
+                13,
+                14
+              ],
+              [
+                0,
+                1759590000,
+                2,
+                3
+              ],
+              [
+                1,
+                1760115600,
+                22,
+                23
+              ],
+              [
+                0,
+                1786424400,
+                22,
+                23
+              ],
+              [
+                0,
+                1786867200,
+                7,
+                8
+              ]
+            ]
+          }
+        },
+        "003-MGD5PTN": {
+          "logistic": {
+            "n": 1478,
+            "tp": 17,
+            "fp": 10,
+            "fn": 19,
+            "tn": 1432,
+            "precision": 0.6296296296296297,
+            "recall": 0.4722222222222222,
+            "false_positive_rate": 0.006934812760055479,
+            "brier": 0.014837829977630617,
+            "calibration_bins": [
+              [
+                0,
+                1272,
+                0.00045240996482276386,
+                0.0031446540880503146
+              ],
+              [
+                0.01,
+                135,
+                0.03789692585471276,
+                0.037037037037037035
+              ],
+              [
+                0.1,
+                44,
+                0.25651327465616797,
+                0.22727272727272727
+              ],
+              [
+                0.5,
+                27,
+                0.6907191888541531,
+                0.6296296296296297
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.5,
+                  0.8763392857142784
+                ]
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.37142857142857144,
+                  0.5365853658536586
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.012476862766849157,
+                  0.01885556734019633
+                ]
+              }
+            },
+            "onset_clusters": 9,
+            "covered_clusters": 9,
+            "detected_clusters": 8,
+            "lead_intervals_hours": [
+              [
+                0,
+                1691413200,
+                12,
+                13
+              ],
+              [
+                0,
+                1693069200,
+                16,
+                17
+              ],
+              [
+                0,
+                1720965600,
+                19,
+                20
+              ],
+              [
+                0,
+                1722837600,
+                17,
+                18
+              ],
+              [
+                0,
+                1752544800,
+                7,
+                8
+              ],
+              [
+                0,
+                1759590000,
+                2,
+                3
+              ],
+              [
+                0,
+                1786424400,
+                22,
+                23
+              ],
+              [
+                0,
+                1786867200,
+                7,
+                8
+              ]
+            ]
+          },
+          "persistence": {
+            "n": 1478,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 1442,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.02435723951285521,
+            "calibration_bins": [
+              [
+                0,
+                1478,
+                0,
+                0.02435723951285521
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.021468926553672316,
+                  0.031446540880503145
+                ]
+              }
+            },
+            "onset_clusters": 9,
+            "covered_clusters": 9,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "prevalence": {
+            "n": 1478,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 1442,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.023793957458034944,
+            "calibration_bins": [
+              [
+                0.01,
+                1478,
+                0.018880647336480105,
+                0.02435723951285521
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.021014710935611518,
+                  0.03061555762771373
+                ]
+              }
+            },
+            "onset_clusters": 9,
+            "covered_clusters": 9,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "linear": {
+            "n": 1478,
+            "tp": 22,
+            "fp": 19,
+            "fn": 14,
+            "tn": 1423,
+            "precision": 0.5365853658536586,
+            "recall": 0.6111111111111112,
+            "false_positive_rate": 0.013176144244105409,
+            "brier": 0.022327469553450607,
+            "calibration_bins": [
+              [
+                0,
+                1437,
+                0,
+                0.009742519137091163
+              ],
+              [
+                0.5,
+                41,
+                1,
+                0.5365853658536586
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.38596491228070173,
+                  0.7923295454545418
+                ]
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.4857142857142857,
+                  0.7142857142857143
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.01694915254237288,
+                  0.032991202346041054
+                ]
+              }
+            },
+            "onset_clusters": 9,
+            "covered_clusters": 9,
+            "detected_clusters": 8,
+            "lead_intervals_hours": [
+              [
+                0,
+                1691413200,
+                18,
+                19
+              ],
+              [
+                0,
+                1693069200,
+                16,
+                17
+              ],
+              [
+                0,
+                1720965600,
+                19,
+                20
+              ],
+              [
+                0,
+                1722837600,
+                17,
+                18
+              ],
+              [
+                0,
+                1752544800,
+                13,
+                14
+              ],
+              [
+                0,
+                1759590000,
+                2,
+                3
+              ],
+              [
+                0,
+                1786424400,
+                22,
+                23
+              ],
+              [
+                0,
+                1786867200,
+                7,
+                8
+              ]
+            ]
+          }
+        },
+        "004-MGD4PTN": {
+          "logistic": {
+            "n": 2345,
+            "tp": 2,
+            "fp": 3,
+            "fn": 6,
+            "tn": 2334,
+            "precision": 0.4,
+            "recall": 0.25,
+            "false_positive_rate": 0.0012836970474967907,
+            "brier": 0.0019360458202029444,
+            "calibration_bins": [
+              [
+                0,
+                2314,
+                0.000028278882975059008,
+                0
+              ],
+              [
+                0.01,
+                10,
+                0.030312079625601562,
+                0
+              ],
+              [
+                0.1,
+                16,
+                0.2839105928895004,
+                0.375
+              ],
+              [
+                0.5,
+                5,
+                0.6961964496430993,
+                0.4
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0,
+                  0.5
+                ]
+              },
+              "recall": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0,
+                  0.5
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  1.817249300465491e-8,
+                  0.004321969128470589
+                ]
+              }
+            },
+            "onset_clusters": 2,
+            "covered_clusters": 2,
+            "detected_clusters": 1,
+            "lead_intervals_hours": [
+              [
+                1,
+                1760115600,
+                22,
+                23
+              ]
+            ]
+          },
+          "persistence": {
+            "n": 2345,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 2337,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.003411513859275053,
+            "calibration_bins": [
+              [
+                0,
+                2345,
+                0,
+                0.003411513859275053
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0,
+                  0.007051564565888057
+                ]
+              }
+            },
+            "onset_clusters": 2,
+            "covered_clusters": 2,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "prevalence": {
+            "n": 2345,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 2337,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.0036391695229986117,
+            "calibration_bins": [
+              [
+                0.01,
+                2345,
+                0.018880647336480108,
+                0.003411513859275053
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.0003564788438445367,
+                  0.007141767202254693
+                ]
+              }
+            },
+            "onset_clusters": 2,
+            "covered_clusters": 2,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "linear": {
+            "n": 2345,
+            "tp": 4,
+            "fp": 5,
+            "fn": 4,
+            "tn": 2332,
+            "precision": 0.4444444444444444,
+            "recall": 0.5,
+            "false_positive_rate": 0.002139495079161318,
+            "brier": 0.003837953091684435,
+            "calibration_bins": [
+              [
+                0,
+                2336,
+                0,
+                0.0017123287671232876
+              ],
+              [
+                0.5,
+                9,
+                1,
+                0.4444444444444444
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 1987,
+                "bounds": [
+                  0,
+                  0.5
+                ]
+              },
+              "recall": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0.5,
+                  0.5
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.0008278145695364238,
+                  0.007051564565888057
+                ]
+              }
+            },
+            "onset_clusters": 2,
+            "covered_clusters": 2,
+            "detected_clusters": 2,
+            "lead_intervals_hours": [
+              [
+                1,
+                1728039600,
+                22,
+                23
+              ],
+              [
+                1,
+                1760115600,
+                22,
+                23
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "unseen_003-MGD5PTN": {
+      "train": 2505,
+      "train_positive": 28,
+      "coef": [
+        -6.471214214061262,
+        2.07856340834012,
+        3.317070005682882
+      ],
+      "intercept": 0.0056035829759299854,
+      "evaluation": {
+        "003-MGD5PTN": {
+          "logistic": {
+            "n": 1478,
+            "tp": 21,
+            "fp": 15,
+            "fn": 15,
+            "tn": 1427,
+            "precision": 0.5833333333333334,
+            "recall": 0.5833333333333334,
+            "false_positive_rate": 0.010402219140083218,
+            "brier": 0.015950289067683428,
+            "calibration_bins": [
+              [
+                0,
+                1167,
+                0.0005797171500657928,
+                0.000856898029134533
+              ],
+              [
+                0.01,
+                181,
+                0.0437249043909047,
+                0.027624309392265192
+              ],
+              [
+                0.1,
+                94,
+                0.209189339188576,
+                0.09574468085106383
+              ],
+              [
+                0.5,
+                36,
+                0.6615891724058908,
+                0.5833333333333334
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.4666666666666667,
+                  0.7905701754385905
+                ]
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.39473684210526316,
+                  0.75
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.01347773468957172,
+                  0.019041862789462558
+                ]
+              }
+            },
+            "onset_clusters": 9,
+            "covered_clusters": 9,
+            "detected_clusters": 8,
+            "lead_intervals_hours": [
+              [
+                0,
+                1691413200,
+                12,
+                13
+              ],
+              [
+                0,
+                1693069200,
+                16,
+                17
+              ],
+              [
+                0,
+                1720965600,
+                19,
+                20
+              ],
+              [
+                0,
+                1722837600,
+                17,
+                18
+              ],
+              [
+                0,
+                1752544800,
+                7,
+                8
+              ],
+              [
+                0,
+                1759590000,
+                2,
+                3
+              ],
+              [
+                0,
+                1786424400,
+                22,
+                23
+              ],
+              [
+                0,
+                1786867200,
+                7,
+                8
+              ]
+            ]
+          },
+          "persistence": {
+            "n": 1478,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 1442,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.02435723951285521,
+            "calibration_bins": [
+              [
+                0,
+                1478,
+                0,
+                0.02435723951285521
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.021468926553672316,
+                  0.031446540880503145
+                ]
+              }
+            },
+            "onset_clusters": 9,
+            "covered_clusters": 9,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "prevalence": {
+            "n": 1478,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 1442,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.023937666115320805,
+            "calibration_bins": [
+              [
+                0.01,
+                1478,
+                0.011177644710578843,
+                0.02435723951285521
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.02111392222827948,
+                  0.03086848409910128
+                ]
+              }
+            },
+            "onset_clusters": 9,
+            "covered_clusters": 9,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "linear": {
+            "n": 1478,
+            "tp": 22,
+            "fp": 19,
+            "fn": 14,
+            "tn": 1423,
+            "precision": 0.5365853658536586,
+            "recall": 0.6111111111111112,
+            "false_positive_rate": 0.013176144244105409,
+            "brier": 0.022327469553450607,
+            "calibration_bins": [
+              [
+                0,
+                1437,
+                0,
+                0.009742519137091163
+              ],
+              [
+                0.5,
+                41,
+                1,
+                0.5365853658536586
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.38596491228070173,
+                  0.7923295454545418
+                ]
+              },
+              "recall": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.4857142857142857,
+                  0.7142857142857143
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.01694915254237288,
+                  0.032991202346041054
+                ]
+              }
+            },
+            "onset_clusters": 9,
+            "covered_clusters": 9,
+            "detected_clusters": 8,
+            "lead_intervals_hours": [
+              [
+                0,
+                1691413200,
+                18,
+                19
+              ],
+              [
+                0,
+                1693069200,
+                16,
+                17
+              ],
+              [
+                0,
+                1720965600,
+                19,
+                20
+              ],
+              [
+                0,
+                1722837600,
+                17,
+                18
+              ],
+              [
+                0,
+                1752544800,
+                13,
+                14
+              ],
+              [
+                0,
+                1759590000,
+                2,
+                3
+              ],
+              [
+                0,
+                1786424400,
+                22,
+                23
+              ],
+              [
+                0,
+                1786867200,
+                7,
+                8
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "unseen_004-MGD4PTN": {
+      "train": 1944,
+      "train_positive": 56,
+      "coef": [
+        -9.430508993751689,
+        6.395774726642893,
+        0.9606962655535037
+      ],
+      "intercept": -0.42186135525932367,
+      "evaluation": {
+        "004-MGD4PTN": {
+          "logistic": {
+            "n": 2345,
+            "tp": 1,
+            "fp": 3,
+            "fn": 7,
+            "tn": 2334,
+            "precision": 0.25,
+            "recall": 0.125,
+            "false_positive_rate": 0.0012836970474967907,
+            "brier": 0.00224379372386054,
+            "calibration_bins": [
+              [
+                0,
+                2321,
+                0.000029061710057317856,
+                0
+              ],
+              [
+                0.01,
+                6,
+                0.027750615102224176,
+                0
+              ],
+              [
+                0.1,
+                14,
+                0.254087631506066,
+                0.5
+              ],
+              [
+                0.5,
+                4,
+                0.7951510927665277,
+                0.25
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0,
+                  0.3333333333333333
+                ]
+              },
+              "recall": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0,
+                  0.25
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  1.73431468479158e-8,
+                  0.004933242588911621
+                ]
+              }
+            },
+            "onset_clusters": 2,
+            "covered_clusters": 2,
+            "detected_clusters": 1,
+            "lead_intervals_hours": [
+              [
+                1,
+                1760115600,
+                4,
+                5
+              ]
+            ]
+          },
+          "persistence": {
+            "n": 2345,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 2337,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.003411513859275053,
+            "calibration_bins": [
+              [
+                0,
+                2345,
+                0,
+                0.003411513859275053
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0,
+                  0.007051564565888057
+                ]
+              }
+            },
+            "onset_clusters": 2,
+            "covered_clusters": 2,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "prevalence": {
+            "n": 2345,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 2337,
+            "precision": null,
+            "recall": 0,
+            "false_positive_rate": 0,
+            "brier": 0.0040447850383085035,
+            "calibration_bins": [
+              [
+                0.01,
+                2345,
+                0.02880658436213992,
+                0.003411513859275053
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 0,
+                "bounds": null
+              },
+              "recall": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0,
+                  0
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.0008298193026130967,
+                  0.0074751208893964645
+                ]
+              }
+            },
+            "onset_clusters": 2,
+            "covered_clusters": 2,
+            "detected_clusters": 0,
+            "lead_intervals_hours": []
+          },
+          "linear": {
+            "n": 2345,
+            "tp": 4,
+            "fp": 5,
+            "fn": 4,
+            "tn": 2332,
+            "precision": 0.4444444444444444,
+            "recall": 0.5,
+            "false_positive_rate": 0.002139495079161318,
+            "brier": 0.003837953091684435,
+            "calibration_bins": [
+              [
+                0,
+                2336,
+                0,
+                0.0017123287671232876
+              ],
+              [
+                0.5,
+                9,
+                1,
+                0.4444444444444444
+              ]
+            ],
+            "season_bootstrap_95": {
+              "precision": {
+                "valid_draws": 1987,
+                "bounds": [
+                  0,
+                  0.5
+                ]
+              },
+              "recall": {
+                "valid_draws": 1882,
+                "bounds": [
+                  0.5,
+                  0.5
+                ]
+              },
+              "brier": {
+                "valid_draws": 2000,
+                "bounds": [
+                  0.0008278145695364238,
+                  0.007051564565888057
+                ]
+              }
+            },
+            "onset_clusters": 2,
+            "covered_clusters": 2,
+            "detected_clusters": 2,
+            "lead_intervals_hours": [
+              [
+                1,
+                1728039600,
+                22,
+                23
+              ],
+              [
+                1,
+                1760115600,
+                22,
+                23
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}

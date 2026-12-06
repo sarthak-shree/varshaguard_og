@@ -22,6 +22,8 @@ async function api(path, payload) {
   } finally { clearTimeout(timer); }
 }
 
+// Frozen pooled holdout from stage-logit-1. Never used for live signals.
+const study={"003-MGD5PTN":[8,9,17,10,19,8,19,1478],"004-MGD4PTN":[1,2,2,3,6,2,5,2345]};
 const refreshed={};
 const offline=()=>navigator.onLine===false;
 function render(received=false) {
@@ -30,6 +32,12 @@ function render(received=false) {
   const rows=(snapshot[3]||{}).predictions;
   const stage=(Array.isArray(rows)&&rows.find(matches))||{};
   const code=district==='patna'?'003-MGD5PTN':'004-MGD4PTN';
+  const [caught,total,tp,fp,fn,linear,linearFp,checks]=study[code];
+  set('studyGauge',names[district]);
+  set('caught',caught+' / '+total);
+  set('false',fp+' / '+(tp+fp));
+  set('studyNumbers',checks+' eligible checks · '+tp+' correct flags · '+fn+' missed positive checks. '+(total-caught)+' episode missed.');
+  set('comparison','Simple trend flagged '+linear+' of '+total+' episodes with '+linearFp+' false flags.');
   const stageOk=(snapshot[3]||{}).available!==false&&stage.station_code===code && recent(stage.observed_at_ist) &&
     stage.status!=='stale' && Number.isFinite(stage.current_stage_m);
   const thresholds=Number.isFinite(stage.warning_level_m)&&Number.isFinite(stage.danger_level_m)&&stage.danger_level_m>stage.warning_level_m;
