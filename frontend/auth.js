@@ -69,7 +69,10 @@
   }
 
   // Called by the Google script tag once it has loaded.
-  window.vgGoogleReady = function () { scriptReady = true; showButton(); };
+  document.getElementById("googleClient").addEventListener("load", function () {
+    scriptReady = true;
+    showButton();
+  });
   if (window.google && window.google.accounts) { scriptReady = true; }
 
   // Already signed in? Skip the page.

@@ -49,7 +49,10 @@ def sources():
 
 @bp.get("/fusion")
 def fusion():
-    lead = int(request.args.get("lead", 3))
+    lead = request.args.get("lead", "3")
+    if not lead.isascii() or not lead.isdigit() or len(lead) > 2 or int(lead) > 72:
+        return jsonify({"success": False, "error": "Choose a lead between 0 and 72 hours."}), 400
+    lead = int(lead)
     values = {"radar": 20.0, "satellite": 18.0, "observations": 16.0, "nwp": 14.0}
     return jsonify({
         "success": True,

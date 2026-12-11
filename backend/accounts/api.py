@@ -5,6 +5,7 @@ POST /api/auth/google   {credential}  -> checks Google's token and signs the per
 GET  /api/auth/me
 POST /api/auth/logout
 """
+import hashlib
 import os
 import secrets
 import time
@@ -63,6 +64,13 @@ def _no_store(response):
     return response
 
 
+def _session_digest():
+    token = session.get("sid")
+    if isinstance(token, str) and len(token) == 64 and token.isascii():
+        return hashlib.sha256(token.encode("ascii")).hexdigest()
+    return None
+
+
 def _safe_picture(url):
     """Only keep https photo links, since the page shows them in an <img>."""
     return url if isinstance(url, str) and url.startswith("https://") and len(url) <= 500 else None
@@ -83,7 +91,13 @@ def google_login():
         current_app.logger.error("SECRET_KEY or GOOGLE_CLIENT_ID is not set; login is disabled")
         return _error("Google sign-in is not configured on this server.", 503)
 
-    data = request.get_json(silent=True)
+    # Bound login parsing even when used as a standalone blueprint.
+    if request.content_length and request.content_length > 16384:
+        return _error("Login request too large.", 413)
+    try:
+        data = request.get_json(silent=True)
+    except RecursionError:
+        return _error("Invalid JSON structure.")
     if not isinstance(data, dict):
         return _error("Expected a JSON object.")
     credential = data.get("credential")
@@ -96,32 +110,37 @@ def google_login():
         current_app.logger.warning("Google token rejected")
         return _error("Google sign-in could not be verified. Please try again.", 401)
 
+    now = int(time.time())
+    token = secrets.token_hex(32)
+    digest = hashlib.sha256(token.encode("ascii")).hexdigest()
     with _open_store() as store:
         account = store.sign_in(profile["sub"], profile["email"], profile["name"],
-                                _safe_picture(profile["picture"]), int(time.time()))
+                                _safe_picture(profile["picture"]), now)
+        store.start_session(digest, account["id"], now + SESSION_DAYS * 86400, now, _session_digest())
 
     session.clear()
-    session["uid"] = account["id"]
-    session["name"] = account["name"]
-    session["email"] = account["email"]
-    session["picture"] = _safe_picture(account["picture"])
+    session["sid"] = token
     session.permanent = True
     return jsonify({"success": True, "name": account["name"]})
 
 
 @bp.get("/me")
 def me():
-    if "uid" not in session:
-        return _error("Not logged in.", 401)
-    return jsonify({
-        "success": True,
-        "name": session.get("name", ""),
-        "email": session.get("email", ""),
-        "picture": session.get("picture"),
-    })
+    digest = _session_digest()
+    if digest:
+        with _open_store() as store:
+            profile = store.session_profile(digest, int(time.time()))
+        if profile:
+            return jsonify({"success": True, **profile})
+    session.clear()
+    return _error("Not logged in.", 401)
 
 
 @bp.post("/logout")
 def logout():
+    digest = _session_digest()
+    if digest:
+        with _open_store() as store:
+            store.end_session(digest)
     session.clear()
     return jsonify({"success": True})

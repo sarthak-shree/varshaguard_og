@@ -42,3 +42,39 @@ def test_public_responses_and_browser_headers(monkeypatch):
     assert b"internal detail" not in result.data
     assert result.headers["X-Frame-Options"] == "DENY"
     assert result.headers["X-Content-Type-Options"] == "nosniff"
+
+
+def test_script_policy_and_forecast_inputs():
+    client = website.app.test_client()
+    policy = client.get("/login.html").headers["Content-Security-Policy"]
+    assert "script-src-attr 'none'" in policy
+    assert "'unsafe-inline'" not in policy
+    assert "https://accounts.google.com/gsi/" in policy
+    for lead in ("tomorrow", "73", "-1"):
+        assert client.get("/api/bihar-live/fusion", query_string={"lead": lead}).status_code == 400
+
+
+def test_weather_refresh_is_shared_by_simultaneous_readers(monkeypatch):
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    import requests
+    from backend.bihar_live import public_weather, open_meteo_flood
+
+    for module, fetch in [(public_weather, public_weather.get_rainfall_forecast),
+                          (open_meteo_flood, open_meteo_flood.get_river_discharge_forecast)]:
+        entered, finish = threading.Event(), threading.Event()
+        calls = []
+        def provider(*args, **kwargs):
+            calls.append(1)
+            entered.set()
+            assert finish.wait(3)
+            raise requests.ConnectionError()
+        monkeypatch.setattr(module, "_cache", {})
+        monkeypatch.setattr(module.requests, "get", provider)
+        with ThreadPoolExecutor(2) as pool:
+            first = pool.submit(fetch, "patna")
+            assert entered.wait(3)
+            second = pool.submit(fetch, "patna")
+            finish.set()
+            assert not first.result()["available"] and not second.result()["available"]
+        assert calls == [1]

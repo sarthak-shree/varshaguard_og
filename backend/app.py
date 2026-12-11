@@ -63,7 +63,13 @@ def protect_browser_writes():
 def security_headers(response):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
-    response.headers["Content-Security-Policy"] = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    response.headers["Content-Security-Policy"] = (
+        "script-src 'self' https://accounts.google.com/gsi/ "
+        "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js "
+        "https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js; "
+        "script-src-attr 'none'; frame-ancestors 'none'; object-src 'none'; "
+        "base-uri 'self'; form-action 'self'"
+    )
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     return response
 
