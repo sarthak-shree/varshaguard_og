@@ -262,3 +262,36 @@ def test_verify_falls_back_to_email_name_when_google_sends_none(real_verify):
 def test_clean_pg_url_drops_unknown_options():
     url = "postgresql://u:p@host:5432/db?sslmode=require&supa=base-pooler.x&connect_timeout=5"
     assert store.clean_pg_url(url) == "postgresql://u:p@host:5432/db?sslmode=require&connect_timeout=5"
+
+
+def test_session_lifecycle_and_cookie_privacy(env):
+    env.login()
+    with env.client.session_transaction() as auth_session:
+        assert set(auth_session) == {"sid", "_permanent"}
+        token = auth_session["sid"]
+    with env.app.app_context():
+        from hashlib import sha256
+        digest = sha256(token.encode()).hexdigest()
+        db = store.Store()
+        try:
+            assert db.one("SELECT token_hash FROM vg_sessions WHERE token_hash = ?", (digest,))
+            assert db.one("SELECT token_hash FROM vg_sessions WHERE token_hash = ?", (token,)) is None
+        finally:
+            db.close()
+    env.client.post("/api/auth/logout")
+    db = store.Store()
+    try:
+        assert db.session_profile(digest, 0) is None
+    finally:
+        db.close()
+
+
+def test_expired_session_requires_sign_in(env):
+    env.login()
+    db = store.Store()
+    try:
+        db.execute("UPDATE vg_sessions SET expires_at = 0")
+        db.commit()
+    finally:
+        db.close()
+    assert env.client.get("/api/auth/me").status_code == 401

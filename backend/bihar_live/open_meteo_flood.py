@@ -44,6 +44,7 @@ FOCUS_POINTS = {
         "longitude": 85.376111,
     },
 }
+_refresh_locks = {key: threading.Lock() for key in FOCUS_POINTS}
 _cache_lock = threading.Lock()
 _cache: dict[str, tuple[float, dict]] = {}
 
@@ -67,6 +68,11 @@ def get_river_discharge_forecast(district: str, force_refresh: bool = False) -> 
     if point is None:
         return _unavailable(key, "Choose Patna or Muzaffarpur.")
 
+    with _refresh_locks[key]:
+        return _refresh_river_discharge(key, point, force_refresh)
+
+
+def _refresh_river_discharge(key: str, point: dict, force_refresh: bool) -> dict:
     now_monotonic = time.monotonic()
     with _cache_lock:
         cached = _cache.get(key)

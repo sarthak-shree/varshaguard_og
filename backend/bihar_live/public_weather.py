@@ -17,6 +17,7 @@ FOCUS_POINTS = {
     "patna": {"name": "Patna · Gandhighat", "latitude": 25.623333, "longitude": 85.171111},
     "muzaffarpur": {"name": "Muzaffarpur · Sikandarpur", "latitude": 26.142778, "longitude": 85.376111},
 }
+_refresh_locks = {key: threading.Lock() for key in FOCUS_POINTS}
 _cache_lock = threading.Lock()
 _cache: dict[str, tuple[float, dict]] = {}
 
@@ -46,6 +47,11 @@ def get_rainfall_forecast(district: str, force_refresh: bool = False) -> dict:
     if point is None:
         return _unavailable(key, "Rainfall forecast is not available for this location.")
 
+    with _refresh_locks[key]:
+        return _refresh_rainfall(key, point, force_refresh)
+
+
+def _refresh_rainfall(key: str, point: dict, force_refresh: bool) -> dict:
     now_monotonic = time.monotonic()
     with _cache_lock:
         cached = _cache.get(key)

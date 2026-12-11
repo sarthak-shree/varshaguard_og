@@ -10,7 +10,12 @@
   // After signing in, go back to where the person came from (same site only).
   function nextUrl() {
     var next = new URLSearchParams(window.location.search).get("next") || "/";
-    return /^\/(?!\/|\\)/.test(next) ? next : "/";
+    try {
+      var destination = new URL(next, window.location.origin);
+      return destination.origin === window.location.origin ? destination.href : "/";
+    } catch {
+      return "/";
+    }
   }
 
   function setMsg(text, kind) {
@@ -64,7 +69,10 @@
   }
 
   // Called by the Google script tag once it has loaded.
-  window.vgGoogleReady = function () { scriptReady = true; showButton(); };
+  document.getElementById("googleClient").addEventListener("load", function () {
+    scriptReady = true;
+    showButton();
+  });
   if (window.google && window.google.accounts) { scriptReady = true; }
 
   // Already signed in? Skip the page.

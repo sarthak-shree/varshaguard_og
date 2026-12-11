@@ -344,6 +344,13 @@ function featureImportanceValue(name, value) {
     return Math.min(100, Math.abs(numeric));
 }
 
+function textElement(tag, value, className) {
+    const node = document.createElement(tag);
+    node.textContent = String(value);
+    if (className) node.className = className;
+    return node;
+}
+
 function updateFeatures(features) {
     latestAssistantContext.features = features || {};
     const featureList = document.getElementById("featureList");
@@ -355,7 +362,7 @@ function updateFeatures(features) {
     entries.forEach(([name, value]) => {
         const item = document.createElement("div");
         item.className = "feature";
-        item.innerHTML = `<span>${humanizeFeature(name)}</span><strong>${value}</strong>`;
+        item.append(textElement("span", humanizeFeature(name)), textElement("strong", value));
         featureList.appendChild(item);
     });
 
@@ -364,13 +371,14 @@ function updateFeatures(features) {
         const item = document.createElement("div");
         item.className = "risk-driver";
         const barValue = featureImportanceValue(name, value);
-        item.innerHTML = `
-            <div class="risk-driver-head">
-                <span class="risk-driver-name">${humanizeFeature(name)}</span>
-                <span class="risk-driver-value">${value}</span>
-            </div>
-            <div class="risk-driver-bar"><div class="risk-driver-fill" style="width:${barValue}%"></div></div>
-        `;
+        const head = textElement("div", "", "risk-driver-head");
+        head.append(textElement("span", humanizeFeature(name), "risk-driver-name"),
+                    textElement("span", value, "risk-driver-value"));
+        const bar = textElement("div", "", "risk-driver-bar");
+        const fill = textElement("div", "", "risk-driver-fill");
+        fill.style.width = barValue + "%";
+        bar.append(fill);
+        item.append(head, bar);
         drivers.appendChild(item);
     });
 
@@ -393,21 +401,23 @@ function createRiskMarker(station) {
     const riverLevel = station.river_level ?? station.level;
     const riverText = Number.isFinite(Number(riverLevel)) ? `${formatNumber(riverLevel, 2)} m` : "—";
 
+    const popup = document.createElement("div");
+    popup.style.minWidth = "190px";
+    popup.append(textElement("strong", station.station));
+    for (const [label, value] of [
+        ["Risk", riskLabel(risk)], ["Flood probability", percentage + "%"],
+        ["River level", riverText], ["Updated", formatTimestamp(station.data_timestamp)]
+    ]) {
+        popup.append(document.createElement("br"), label + ": ", textElement("strong", value));
+    }
+
     const marker = L.circleMarker([station.latitude, station.longitude], {
         radius: isSelected ? 11 : 8,
         color: "white",
         weight: isSelected ? 3 : 2,
         fillColor: markerColor(risk),
         fillOpacity: 0.92,
-    }).bindPopup(`
-        <div style="min-width:190px">
-          <strong>${station.station}</strong><br>
-          <span>Risk:</span> <strong>${riskLabel(risk)}</strong><br>
-          <span>Flood probability:</span> <strong>${percentage}%</strong><br>
-          <span>River level:</span> <strong>${riverText}</strong><br>
-          <span>Updated:</span> ${formatTimestamp(station.data_timestamp)}
-        </div>
-    `).addTo(markerLayer);
+    }).bindPopup(popup).addTo(markerLayer);
 
     marker.on("click", () => {
         const stationSelect = document.getElementById("stationSelect");

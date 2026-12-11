@@ -68,6 +68,15 @@ _DDL = {
 }
 
 
+_SESSION_DDL = (
+    """CREATE TABLE IF NOT EXISTS vg_sessions (
+           token_hash TEXT PRIMARY KEY,
+           account_id BIGINT NOT NULL REFERENCES vg_accounts(id) ON DELETE CASCADE,
+           expires_at BIGINT NOT NULL)""",
+    "CREATE INDEX IF NOT EXISTS vg_sessions_expiry ON vg_sessions(expires_at)",
+)
+
+
 class Store:
     """One short-lived database connection (opened per request)."""
 
@@ -107,7 +116,7 @@ class Store:
             for attempt in range(2):
                 try:
                     cur = self.conn.cursor(**self._cursor_args)
-                    for statement in _DDL[self.kind]:
+                    for statement in [*_DDL[self.kind], *_SESSION_DDL]:
                         cur.execute(statement)
                     self.conn.commit()
                     break
@@ -138,6 +147,23 @@ class Store:
             self.conn.close()
         except Exception:
             pass
+
+    def start_session(self, digest, account_id, expires_at, now, previous):
+        self.execute("DELETE FROM vg_sessions WHERE expires_at <= ?", (now,))
+        if previous:
+            self.execute("DELETE FROM vg_sessions WHERE token_hash = ?", (previous,))
+        self.execute("INSERT INTO vg_sessions (token_hash, account_id, expires_at) VALUES (?, ?, ?)",
+                     (digest, account_id, expires_at))
+        self.commit()
+
+    def session_profile(self, digest, now):
+        return self.one("SELECT a.name, a.email, a.picture FROM vg_accounts a "
+                        "JOIN vg_sessions s ON s.account_id = a.id "
+                        "WHERE s.token_hash = ? AND s.expires_at > ?", (digest, now))
+
+    def end_session(self, digest):
+        self.execute("DELETE FROM vg_sessions WHERE token_hash = ?", (digest,))
+        self.commit()
 
     # ----- accounts -----
     def sign_in(self, google_sub, email, name, picture, now):

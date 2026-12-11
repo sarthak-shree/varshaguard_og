@@ -2,6 +2,8 @@ import asyncio
 import base64
 import json
 import os
+from functools import wraps
+from threading import BoundedSemaphore
 from datetime import datetime, timezone
 
 import requests
@@ -42,7 +44,35 @@ FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 DATA_PATH = os.path.join(BASE_DIR, "data", "processed", "flood_warning_ml_ready_v2.csv")
 
 app = Flask(__name__)
-CORS(app)
+ANDROID_ORIGIN = "https://appassets.androidplatform.net"
+CORS(app, resources={r"/api/(assistant(?:/voice)?|bihar-live/.*)$": {
+    "origins": [ANDROID_ORIGIN], "methods": ["GET", "POST", "OPTIONS"],
+    "allow_headers": ["Content-Type"], "always_send": False,
+}})
+
+
+@app.before_request
+def protect_browser_writes():
+    origin = request.headers.get("Origin")
+    if request.method == "POST" and origin and origin != request.host_url.rstrip("/"):
+        if origin != ANDROID_ORIGIN or request.path not in ("/api/assistant", "/api/assistant/voice"):
+            return error_response("This origin is not allowed.", 403)
+
+
+@app.after_request
+def security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Content-Security-Policy"] = (
+        "script-src 'self' https://accounts.google.com/gsi/ "
+        "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js "
+        "https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js; "
+        "script-src-attr 'none'; frame-ancestors 'none'; object-src 'none'; "
+        "base-uri 'self'; form-action 'self'"
+    )
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
 app.config["MAX_CONTENT_LENGTH"] = 4_000_000
 app.register_blueprint(bihar_live_bp)
 app.register_blueprint(bihar_v1_bp)
@@ -130,11 +160,7 @@ Keep responses concise and practical. If asked about subjects outside the dashbo
         raise AssistantAPIError("Could not reach the Groq assistant service", 502) from exc
 
     if not groq_response.ok:
-        try:
-            details = groq_response.json().get("error", {}).get("message", groq_response.text)
-        except Exception:
-            details = groq_response.text
-        raise AssistantAPIError(f"Groq API error: {details}", 502)
+        raise AssistantAPIError("Assistant provider temporarily unavailable.", 502)
 
     try:
         answer = groq_response.json()["choices"][0]["message"]["content"].strip()
@@ -178,7 +204,7 @@ def health():
         "status": "ok" if ready else "error",
         "service": "VARSHAGUARD API",
         "model": "LOADED" if model_info["ok"] else "ERROR",
-        "model_error": model_info["error"],
+        "model_error": None if ready else "Service temporarily unavailable.",
         "data": "AVAILABLE" if data_available else "ERROR",
         "prediction": "READY" if ready else "ERROR",
     })
@@ -197,7 +223,7 @@ def flood_risk():
     model_info = load_model()
     probability, record, error = predict_probability(model_info, region, station)
     if error:
-        return error_response(error, 500)
+        return error_response("Data temporarily unavailable.", 500)
     risk = get_risk(probability, model_info["decision_threshold"])
     important_features = {
         "rainfall_1h": float(record.get("rainfall_1h", 0)),
@@ -232,7 +258,7 @@ def flood_risk_map():
     model_info = load_model()
     results, error = get_flood_risk_map(model_info, region)
     if error:
-        return error_response(error, 500)
+        return error_response("Data temporarily unavailable.", 500)
     return no_store_json({
         "success": True,
         "region": region,
@@ -250,7 +276,7 @@ def rainfall():
         return error_response(error, 400)
     rows, error = get_rainfall_series(region, station)
     if error:
-        return error_response(error, 500)
+        return error_response("Data temporarily unavailable.", 500)
     return no_store_json({"success": True, "region": region, "station": station, "rainfall": rows})
 
 
@@ -261,7 +287,7 @@ def history():
         return error_response(error, 400)
     rows, error = get_history(region, station)
     if error:
-        return error_response(error, 500)
+        return error_response("Data temporarily unavailable.", 500)
     return no_store_json({"success": True, "region": region, "station": station, "history": rows})
 
 
@@ -272,15 +298,46 @@ def stations():
         return error_response("Unsupported region", 400)
     rows, error = get_stations(region)
     if error:
-        return error_response(error, 500)
+        return error_response("Data temporarily unavailable.", 500)
     return no_store_json({"success": True, "region": region, "stations": rows})
 
 
+# Both paid routes share one worker-local budget. Always release it on errors.
+assistant_slots = BoundedSemaphore(4)
+
+
+def bounded_assistant(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not assistant_slots.acquire(blocking=False):
+            response = error_response("Assistant busy. Please retry shortly.", 429)
+            response.headers["Retry-After"] = "10"
+            return response
+        try:
+            return view(*args, **kwargs)
+        finally:
+            assistant_slots.release()
+    return wrapped
+
+
 @app.route("/api/assistant", methods=["POST"])
+@bounded_assistant
 def assistant():
-    payload = request.get_json(silent=True) or {}
-    message = str(payload.get("message", "")).strip()
-    context = payload.get("context") or {}
+    if request.content_length and request.content_length > 65536:
+        return error_response("Assistant request too large.", 413)
+    try:
+        payload = request.get_json(silent=True)
+    except RecursionError:
+        return error_response("Invalid JSON structure.")
+    if not isinstance(payload, dict):
+        return error_response("Expected a JSON object.")
+    message = payload.get("message")
+    context = payload.get("context", {})
+    if not isinstance(message, str) or len(message) > 2000:
+        return error_response("Use a question of up to 2000 characters.")
+    if not isinstance(context, dict) or len(json.dumps(context, ensure_ascii=False)) > 16000:
+        return error_response("Dashboard context is invalid.")
+    message = message.strip()
 
     if not message:
         return error_response("Message is required", 400)
@@ -295,6 +352,7 @@ def assistant():
 
 
 @app.route("/api/assistant/voice", methods=["POST"])
+@bounded_assistant
 def assistant_voice():
     """Transcribe one short recording, answer with the dashboard LLM, and speak it."""
     audio_file = request.files.get("audio")
@@ -338,11 +396,7 @@ def assistant_voice():
             timeout=45,
         )
         if not transcription_response.ok:
-            try:
-                details = transcription_response.json().get("error", {}).get("message", transcription_response.text)
-            except Exception:
-                details = transcription_response.text
-            return error_response(f"Speech transcription failed: {details}", 502)
+            return error_response("Speech transcription temporarily unavailable.", 502)
 
         transcript = str(transcription_response.json().get("text", "")).strip()
         if not transcript:
