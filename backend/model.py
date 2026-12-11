@@ -1,4 +1,5 @@
 import os
+from functools import lru_cache
 
 import joblib
 
@@ -22,6 +23,7 @@ DEFAULT_FEATURES = [
 ]
 
 
+@lru_cache(maxsize=1)
 def load_model():
     """
     Load the saved Random Forest model.

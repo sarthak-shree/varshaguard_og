@@ -51,8 +51,8 @@ def _open_store():
 
 
 @bp.errorhandler(StoreUnavailable)
-def _store_down(exc):
-    current_app.logger.error("accounts store unavailable: %s", exc)
+def _store_down(_exc):
+    current_app.logger.error("accounts store unavailable")
     return _error("Login is temporarily unavailable. Please try again later.", 503)
 
 
@@ -83,15 +83,17 @@ def google_login():
         current_app.logger.error("SECRET_KEY or GOOGLE_CLIENT_ID is not set; login is disabled")
         return _error("Google sign-in is not configured on this server.", 503)
 
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return _error("Expected a JSON object.")
     credential = data.get("credential")
     if not isinstance(credential, str) or not 20 <= len(credential) <= 4096:
         return _error("Missing Google sign-in token.")
 
     try:
         profile = google_auth.verify(credential)
-    except google_auth.InvalidGoogleToken as exc:
-        current_app.logger.warning("Google token rejected: %s", exc)
+    except google_auth.InvalidGoogleToken:
+        current_app.logger.warning("Google token rejected")
         return _error("Google sign-in could not be verified. Please try again.", 401)
 
     with _open_store() as store:
